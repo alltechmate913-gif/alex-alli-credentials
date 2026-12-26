@@ -108,8 +108,23 @@ _SLUGS = {
     "Microsoft Certified: Azure AI Fundamentals": "azure-ai-fundamentals",
     "Microsoft Certified: Azure Fundamentals": "azure-fundamentals",
 }
+_PATHS = {
+    "comptia-security-plus": "badges/c17757f0-de65-4e8b-90ad-90f3bc7122c9/",
+    "ccna": "badges/d69ec60f-34b2-4279-98a0-7901488d6a1f/",
+    "comptia-cios": "badges/b17fbb88-8fd3-449c-8e00-ff5bef9c12e4/",
+    "comptia-network-plus": "badges/0a9dc3c9-1490-4317-a404-64ea30a71471/",
+    "linux-essentials": "badges/aff8c88c-c5d7-453b-9448-7424c5f31198/",
+    "aws-solutions-architect-associate": "badges/b874e8f3-8d4b-451c-9bd1-812c6f0f144a/",
+    "aws-cloud-practitioner": "badges/07a53cae-652f-4533-8d5e-a81d5046a578/",
+    "palo-alto-cybersecurity": "account/accomplishments/specialization/B9X7ZDAYNH6B/",
+    "salesforce-sales-operations": "account/accomplishments/specialization/VYTX6E3RTRMN/",
+    "ibm-it-support": "account/accomplishments/specialization/certificate/ZDY73VEKBSSD/",
+    "azure-ai-fundamentals": "en-us/users/tifealli-3680/credentials/53bdce0c01aa935c/",
+    "azure-fundamentals": "en-us/users/tifealli-0341/credentials/ffd9841d04767793/",
+}
 for _item in credly + coursera + microsoft:
     _item["slug"] = _SLUGS[_item["name"]]
+    _item["path"] = _PATHS[_item["slug"]]
 
 e = html.escape
 
@@ -136,7 +151,7 @@ def credly_card(b):
         <div class="skills">{chips(b['skills'])}</div>
         <div class="card-foot">
           <span class="status"><span class="pulse"></span>Active</span>
-          <a class="verify" href="certs/{e(b['slug'])}.html">Open credential page &#8599;</a>
+          <a class="verify" href="{e(b['path'])}">Open credential page &#8599;</a>
         </div>
       </article>"""
 
@@ -155,7 +170,7 @@ def coursera_card(c):
         <div class="skills">{chips(c['skills'])}</div>
         <div class="card-foot">
           <span class="status status-coursera">Completed</span>
-          <a class="verify" href="certs/{e(c['slug'])}.html">Open credential page &#8599;</a>
+          <a class="verify" href="{e(c['path'])}">Open credential page &#8599;</a>
         </div>
       </article>"""
 
@@ -176,7 +191,7 @@ def microsoft_card(m):
         <div class="skills">{chips(m['skills'], max_n=8)}</div>
         <div class="card-foot">
           <span class="status"><span class="pulse"></span>Active</span>
-          <a class="verify" href="certs/{e(m['slug'])}.html">Open credential page &#8599;</a>
+          <a class="verify" href="{e(m['path'])}">Open credential page &#8599;</a>
         </div>
       </article>"""
 

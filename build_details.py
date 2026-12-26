@@ -42,7 +42,11 @@ TOPBAR_CSS = """
   .topbar a { color:#333; text-decoration:none; font-weight:600; }
   .topbar a:hover { text-decoration:underline; }
 """
-TOPBAR = '<div class="topbar"><a href="../index.html">&#8592; Anu Alli · All credentials</a><span>Credential record</span></div>'
+def topbar(prefix):
+    return f'<div class="topbar"><a href="{prefix}index.html">&#8592; Anu Alli · All credentials</a><span>Credential record</span></div>'
+
+def prefix_for(path):
+    return "../" * (path.strip("/").count("/") + 1)
 DISCLAIMER = ('Duplicated credential record for Anu Alli — mirrored from the issuing organization’s public '
               'credential record. All credential names and marks belong to their respective owners.')
 
@@ -193,7 +197,8 @@ CREDLY_CSS = TOPBAR_CSS + """
 
 def credly_page(b):
     x = CREDLY_EXTRA[b["slug"]]
-    img = "../" + b["image"]
+    prefix = prefix_for(b["path"])
+    img = prefix + b["image"]
     expiry = full_date(b["expires"]) if b["expires"] else "No expiration"
     criteria = "".join(f"<li>{e(c)}</li>" for c in x["criteria"])
     skills = "".join(f'<span class="chip">{e(s)}</span>' for s in x["skills"])
@@ -214,13 +219,13 @@ def credly_page(b):
 
     others = [o for o in credly if o["slug"] != b["slug"]][:3]
     related_cards = "".join(
-        f'<a class="rel-card" href="{e(o["slug"])}.html"><img src="../{e(o["image"])}" alt="">'
+        f'<a class="rel-card" href="../{e(o["path"].strip("/").split("/")[-1])}/"><img src="{prefix}{e(o["image"])}" alt="">'
         f'<span>{e(o["name"])}</span></a>' for o in others)
     related_html = f'<section><h2 class="section-title">Related</h2><div class="related">{related_cards}</div></section>'
 
-    body = f"""{TOPBAR}
+    body = f"""{topbar(prefix)}
 <header class="c-nav">
-  <a class="c-logo" href="../index.html"><img src="../assets/credly-logo.svg" alt="Credly"></a>
+  <a class="c-logo" href="{prefix}index.html"><img src="{prefix}assets/credly-logo.svg" alt="Credly"></a>
   <div class="c-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><span>Search by badge name, organization, skill, occupation or learning pathway</span></div>
   <div class="c-nav-right"><span class="btn-outline">Create Account</span><span class="btn-solid">Sign In</span></div>
 </header>
@@ -228,7 +233,7 @@ def credly_page(b):
   <div class="earner-left">
     <div class="avatar">AA</div>
     <div>
-      <div class="issued-line">This badge was issued to <a href="../index.html">Anu Alli</a></div>
+      <div class="issued-line">This badge was issued to <a href="{prefix}index.html">Anu Alli</a></div>
       <div class="date-line">Date issued: {e(full_date(b['issued']))} &nbsp;|&nbsp; Expires: {e(expiry)}</div>
     </div>
   </div>
@@ -242,7 +247,7 @@ def credly_page(b):
     <div class="badge-art"><img src="{e(img)}" alt="{e(b['name'])} badge"></div>
     <div class="hero-copy">
       <h1>{e(b['name'])}</h1>
-      <p class="issuer">Issued by <a href="../index.html">{e(b['issuer'])}</a></p>
+      <p class="issuer">Issued by <a href="{prefix}index.html">{e(b['issuer'])}</a></p>
       <p class="desc">{e(x['description'])}</p>
       <span class="learn">Learn more</span>
       <h3>{e(x['criteria_label'])}</h3>
@@ -429,6 +434,7 @@ def coursera_logo_html(slug):
 
 def coursera_page(c):
     x = COURSERA_EXTRA[c["slug"]]
+    prefix = prefix_for(c["path"])
     n = len(x["courses"])
     band_courses = "".join(f"<li>{e(t)}</li>" for t in x["courses"])
     signers = "".join(
@@ -438,10 +444,10 @@ def coursera_page(c):
     course_cards = "".join(
         f'<div class="course-card"><div class="cc-top"></div><b>{e(t)}</b>'
         f'<span>Course certificate · {e(c["issuer"])}</span></div>' for t in x["courses"])
-    body = f"""{TOPBAR}
+    body = f"""{topbar(prefix)}
 <div class="util-bar"><span class="active">For Individuals</span><span>For Businesses</span><span>For Universities</span><span>For Governments</span></div>
 <header class="site-hd">
-  <a class="cs-logo" href="../index.html"><img src="../assets/coursera-logo.svg" alt="Coursera"></a>
+  <a class="cs-logo" href="{prefix}index.html"><img src="{prefix}assets/coursera-logo.svg" alt="Coursera"></a>
   <span class="nav-item">Explore <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
   <span class="nav-item">Degrees</span>
   <div class="search-box"><span>What do you want to learn?</span><span class="search-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span></div>
@@ -590,8 +596,9 @@ MS_CSS = TOPBAR_CSS + """
 
 def ms_page(m):
     x = MS_EXTRA[m["slug"]]
+    prefix = prefix_for(m["path"])
     skill_lines = "".join(f'<p class="skill-line">{e(s)}</p>' for s in x["skills"])
-    body = f"""{TOPBAR}
+    body = f"""{topbar(prefix)}
 <header class="ms-nav">
   <div class="ms-brand"><span class="ms-squares"><i></i><i></i><i></i><i></i></span><span class="ms-learn">Learn</span></div>
   <nav class="ms-links"><span>Documentation <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span><span>Training &amp; Labs <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span><span>Q&amp;A <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span><span>Topics <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></nav>
@@ -600,7 +607,7 @@ def ms_page(m):
 <main class="ms-main">
   <h1>{e(m['name'])}</h1>
   <p class="issued">Issued by Microsoft on {e(full_date(m['earned']))} to:</p>
-  <div class="recipient"><span class="ms-avatar">AA</span><a href="../index.html">Anu Alli</a></div>
+  <div class="recipient"><span class="ms-avatar">AA</span><a href="{prefix}index.html">Anu Alli</a></div>
   <hr class="ms-hr">
   <div class="ms-cols">
     <section class="cert-wrap" aria-label="Microsoft certification certificate for Anu Alli">
@@ -616,15 +623,15 @@ def ms_page(m):
             <p>Earned on: {e(full_date(m['earned']))}</p>
             <span class="pill-verify">&#10003; Online Verifiable</span>
           </div>
-          <div class="c-badge"><img src="../assets/ms-badge-fundamentals.svg" alt="Microsoft Certified badge"></div>
+          <div class="c-badge"><img src="{prefix}assets/ms-badge-fundamentals.svg" alt="Microsoft Certified badge"></div>
           <div class="c-sign">
-            <img src="../assets/ms-signature.png" alt="Satya Narayana Nadella signature">
+            <img src="{prefix}assets/ms-signature.png" alt="Satya Narayana Nadella signature">
           </div>
         </div>
       </div>
     </section>
     <aside class="ms-side">
-      <img class="side-badge" src="../assets/ms-badge-fundamentals.svg" alt="Microsoft Certified badge">
+      <img class="side-badge" src="{prefix}assets/ms-badge-fundamentals.svg" alt="Microsoft Certified badge">
       <div class="status-row"><b>Status</b><span class="pill-green">Active</span><span class="pill-blue">&#10003; Online Verifiable</span></div>
       <div class="kv">Credential ID: {e(m['credential_id'])}</div>
       <div class="kv">Certification number: {e(m['cert_number'])}</div>
@@ -656,13 +663,18 @@ def ms_page(m):
 
 
 written = 0
-for b in credly:
-    open(os.path.join(OUT_DIR, b["slug"] + ".html"), "w", encoding="utf-8").write(credly_page(b))
+for b in credly + coursera + microsoft:
+    if "slug" not in b or "path" not in b:
+        raise SystemExit("missing slug/path on " + b.get("name", "?"))
+    target_dir = os.path.join(BASE, b["path"])
+    os.makedirs(target_dir, exist_ok=True)
+    page = (credly_page(b) if b in credly else coursera_page(b) if b in coursera else ms_page(b))
+    open(os.path.join(target_dir, "index.html"), "w", encoding="utf-8").write(page)
+    # legacy redirect from certs/<slug>.html
+    redirect = (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+                f'<meta http-equiv="refresh" content="0; url=../{b["path"]}">'
+                f'<link rel="canonical" href="../{b["path"]}"><title>Redirecting…</title></head>'
+                f'<body><a href="../{b["path"]}">Open credential page</a></body></html>')
+    open(os.path.join(OUT_DIR, b["slug"] + ".html"), "w", encoding="utf-8").write(redirect)
     written += 1
-for c in coursera:
-    open(os.path.join(OUT_DIR, c["slug"] + ".html"), "w", encoding="utf-8").write(coursera_page(c))
-    written += 1
-for m in microsoft:
-    open(os.path.join(OUT_DIR, m["slug"] + ".html"), "w", encoding="utf-8").write(ms_page(m))
-    written += 1
-print("wrote", written, "credential pages to", OUT_DIR)
+print("wrote", written, "credential pages + redirects")
