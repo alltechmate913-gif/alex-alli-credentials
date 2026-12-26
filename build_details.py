@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate per-credential detail pages for Alex Alli that closely mimic
+"""Generate per-credential detail pages for Anu Alli that closely mimic
 the source platform pages (Credly / Coursera / Microsoft Learn)."""
 import html
 import importlib.util
@@ -42,8 +42,8 @@ TOPBAR_CSS = """
   .topbar a { color:#333; text-decoration:none; font-weight:600; }
   .topbar a:hover { text-decoration:underline; }
 """
-TOPBAR = '<div class="topbar"><a href="../index.html">&#8592; Alex Alli · All credentials</a><span>Credential record</span></div>'
-DISCLAIMER = ('Duplicated credential record for Alex Alli — mirrored from the issuing organization’s public '
+TOPBAR = '<div class="topbar"><a href="../index.html">&#8592; Anu Alli · All credentials</a><span>Credential record</span></div>'
+DISCLAIMER = ('Duplicated credential record for Anu Alli — mirrored from the issuing organization’s public '
               'credential record. All credential names and marks belong to their respective owners.')
 
 # ================================================================ CREDLY
@@ -228,7 +228,7 @@ def credly_page(b):
   <div class="earner-left">
     <div class="avatar">AA</div>
     <div>
-      <div class="issued-line">This badge was issued to <a href="../index.html">Alex Alli</a></div>
+      <div class="issued-line">This badge was issued to <a href="../index.html">Anu Alli</a></div>
       <div class="date-line">Date issued: {e(full_date(b['issued']))} &nbsp;|&nbsp; Expires: {e(expiry)}</div>
     </div>
   </div>
@@ -457,13 +457,13 @@ def coursera_page(c):
         <span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
       </div>
       <div>
-        <p class="completed-by">Completed by <b>Alex Alli</b></p>
+        <p class="completed-by">Completed by <b>Anu Alli</b></p>
         <p class="completed-date">{e(full_date(c['completed']))}</p>
-        <p class="verify-sentence">Alex Alli’s account is verified. Coursera certifies their successful completion of the <span class="v-link">{e(c['name'])} Specialization</span>.</p>
+        <p class="verify-sentence">Anu Alli’s account is verified. Coursera certifies their successful completion of the <span class="v-link">{e(c['name'])} Specialization</span>.</p>
         <p class="cert-completed">Course Certificates Completed</p>
       </div>
     </div>
-    <div class="cert" role="img" aria-label="Certificate of completion for Alex Alli — {e(c['name'])}">
+    <div class="cert" role="img" aria-label="Certificate of completion for Anu Alli — {e(c['name'])}">
       <div class="cert-band">
         <div class="seal"><span class="seal-top">LEARNING WITHOUT LIMITS</span><span class="seal-word">coursera</span><span class="seal-bottom">PROFESSIONAL CERTIFICATE</span></div>
         <div class="band-bar">{n} Courses</div>
@@ -472,7 +472,7 @@ def coursera_page(c):
       <div class="cert-body">
         <div class="cert-logos">{coursera_logo_html(c['slug'])}</div>
         <p class="cert-date">{e(full_date(x['cert_date']))}</p>
-        <p class="cert-name">Alex Alli</p>
+        <p class="cert-name">Anu Alli</p>
         <p class="cert-line">has successfully completed the online Professional Certificate</p>
         <p class="cert-title">{e(c['name'])}</p>
         <p class="cert-desc">{e(x['cert_desc'])}</p>
@@ -600,13 +600,13 @@ def ms_page(m):
 <main class="ms-main">
   <h1>{e(m['name'])}</h1>
   <p class="issued">Issued by Microsoft on {e(full_date(m['earned']))} to:</p>
-  <div class="recipient"><span class="ms-avatar">AA</span><a href="../index.html">Alex Alli</a></div>
+  <div class="recipient"><span class="ms-avatar">AA</span><a href="../index.html">Anu Alli</a></div>
   <hr class="ms-hr">
   <div class="ms-cols">
-    <section class="cert-wrap" aria-label="Microsoft certification certificate for Alex Alli">
+    <section class="cert-wrap" aria-label="Microsoft certification certificate for Anu Alli">
       <div class="cert-inner">
         <div class="ms-logo-row"><span class="ms-squares"><i></i><i></i><i></i><i></i></span><span class="ms-word">Microsoft</span></div>
-        <p class="c-name">Alex Alli</p>
+        <p class="c-name">Anu Alli</p>
         <p class="c-sub">has successfully passed all requirements for</p>
         <p class="c-title">{e(m['name'])}</p>
         <div class="c-bottom">
@@ -645,7 +645,7 @@ def ms_page(m):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Credentials - Alex Alli | Microsoft Learn</title>
+<title>Credentials - Anu Alli | Microsoft Learn</title>
 <meta name="robots" content="noindex">
 <style>{MS_CSS}</style>
 </head>

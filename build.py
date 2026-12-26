@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the credential profile page for Alex Alli from scraped source data."""
+"""Build the credential profile page for Anu Alli from scraped source data."""
 import html
 import os
 
@@ -188,8 +188,8 @@ page = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alex Alli — Credentials &amp; Certifications</title>
-<meta name="description" content="Verified credential record for Alex Alli: {total} certifications and specializations across cybersecurity, cloud, and networking.">
+<title>Anu Alli — Credentials &amp; Certifications</title>
+<meta name="description" content="Verified credential record for Anu Alli: {total} certifications and specializations across cybersecurity, cloud, and networking.">
 <style>
   :root {{
     --paper:#f5f2ea; --card:#ffffff; --ink:#14181f; --muted:#5a6573; --line:#e4dfd3;
@@ -286,14 +286,14 @@ page = f"""<!DOCTYPE html>
   <header class="top">
     <div class="brand">
       <div class="monogram">AA</div>
-      <div>Alex Alli<small>Credential record</small></div>
+      <div>Anu Alli<small>Credential record</small></div>
     </div>
     <div class="top-meta">Updated Dec 26, 2026</div>
   </header>
 
   <section class="hero">
     <span class="eyebrow">Verified credentials</span>
-    <h1>Alex Alli</h1>
+    <h1>Anu Alli</h1>
     <p class="tag">Cybersecurity, cloud, and network engineering credentials — certifications and specializations earned across leading industry programs.</p>
     <div class="stats">
       <div class="stat"><b>{total}</b><span>Credentials</span></div>
@@ -320,7 +320,7 @@ page = f"""<!DOCTYPE html>
   </main>
 
   <footer>
-    <p>This page is a consolidated record of credentials earned by Alex Alli. Each credential page is duplicated from the issuing organization’s public credential record.</p>
+    <p>This page is a consolidated record of credentials earned by Anu Alli. Each credential page is duplicated from the issuing organization’s public credential record.</p>
     <p>CompTIA · Cisco · AWS · LPI · Palo Alto Networks · Salesforce &amp; Pathstream · IBM · Microsoft</p>
   </footer>
 </div>
