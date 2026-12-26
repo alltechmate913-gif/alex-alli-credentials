@@ -94,6 +94,23 @@ microsoft = [
     ),
 ]
 
+_SLUGS = {
+    "CompTIA Security+ ce Certification": "comptia-security-plus",
+    "CCNA": "ccna",
+    "CompTIA IT Operations Specialist – CIOS Stackable Certification": "comptia-cios",
+    "CompTIA Network+ ce Certification": "comptia-network-plus",
+    "Linux Essentials Certificate": "linux-essentials",
+    "AWS Certified Solutions Architect – Associate": "aws-solutions-architect-associate",
+    "AWS Certified Cloud Practitioner": "aws-cloud-practitioner",
+    "Palo Alto Networks Cybersecurity": "palo-alto-cybersecurity",
+    "Salesforce Sales Operations": "salesforce-sales-operations",
+    "IBM IT Support": "ibm-it-support",
+    "Microsoft Certified: Azure AI Fundamentals": "azure-ai-fundamentals",
+    "Microsoft Certified: Azure Fundamentals": "azure-fundamentals",
+}
+for _item in credly + coursera + microsoft:
+    _item["slug"] = _SLUGS[_item["name"]]
+
 e = html.escape
 
 
@@ -119,7 +136,7 @@ def credly_card(b):
         <div class="skills">{chips(b['skills'])}</div>
         <div class="card-foot">
           <span class="status"><span class="pulse"></span>Active</span>
-          <a class="verify" href="{e(b['url'])}" target="_blank" rel="noopener">Verify on Credly &#8599;</a>
+          <a class="verify" href="certs/{e(b['slug'])}.html">Open credential page &#8599;</a>
         </div>
       </article>"""
 
@@ -138,7 +155,7 @@ def coursera_card(c):
         <div class="skills">{chips(c['skills'])}</div>
         <div class="card-foot">
           <span class="status status-coursera">Completed</span>
-          <a class="verify" href="{e(c['url'])}" target="_blank" rel="noopener">View on Coursera &#8599;</a>
+          <a class="verify" href="certs/{e(c['slug'])}.html">Open credential page &#8599;</a>
         </div>
       </article>"""
 
@@ -159,7 +176,7 @@ def microsoft_card(m):
         <div class="skills">{chips(m['skills'], max_n=8)}</div>
         <div class="card-foot">
           <span class="status"><span class="pulse"></span>Active</span>
-          <a class="verify" href="{e(m['url'])}" target="_blank" rel="noopener">Verify on Microsoft Learn &#8599;</a>
+          <a class="verify" href="certs/{e(m['slug'])}.html">Open credential page &#8599;</a>
         </div>
       </article>"""
 
@@ -283,7 +300,7 @@ page = f"""<!DOCTYPE html>
       <div class="stat"><b>8</b><span>Issuers</span></div>
       <div class="stat"><b>{len(credly) + len(microsoft)}</b><span>Active certifications</span></div>
     </div>
-    <p class="hero-note">Each credential below mirrors its public issuing record. Use the verification link on any card to view the source credential page.</p>
+    <p class="hero-note">Each credential below has its own page mirroring the public issuing record. Open any card to view that credential.</p>
   </section>
 
   <div class="toolbar">
@@ -303,7 +320,7 @@ page = f"""<!DOCTYPE html>
   </main>
 
   <footer>
-    <p>This page is a consolidated record of credentials earned by Alex Alli. Badge artwork and credential details are reproduced from the issuing organizations’ public verification records.</p>
+    <p>This page is a consolidated record of credentials earned by Alex Alli. Each credential page is duplicated from the issuing organization’s public credential record.</p>
     <p>CompTIA · Cisco · AWS · LPI · Palo Alto Networks · Salesforce &amp; Pathstream · IBM · Microsoft</p>
   </footer>
 </div>
