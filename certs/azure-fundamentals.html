@@ -3,78 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Microsoft Certified: Azure Fundamentals — Alex Alli</title>
+<title>Credentials - Alex Alli | Microsoft Learn</title>
 <meta name="robots" content="noindex">
 <style>
-
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { margin:0; color:#1b1f24; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; line-height:1.5; }
   a { color:inherit; }
-  .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 20px; font-size:.8rem; border-bottom:1px solid #e3e6ea; background:#fff; }
-  .topbar a { text-decoration:none; font-weight:650; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 20px; background:#f7f7f8; border-bottom:1px solid #ececec; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; font-size:12px; color:#666; }
+  .topbar a { color:#333; text-decoration:none; font-weight:600; }
   .topbar a:hover { text-decoration:underline; }
-  .topbar .tag { color:#6b7280; }
-  .wrap { max-width:860px; margin:0 auto; padding:26px 18px 60px; }
-  h1 { letter-spacing:-.02em; }
-  .chips { display:flex; flex-wrap:wrap; gap:7px; }
-  .chip { background:#f1f2f5; border:1px solid #e3e5e9; border-radius:999px; padding:4px 10px; font-size:.78rem; color:#333b47; }
-  h2 { font-size:1.02rem; margin:26px 0 8px; letter-spacing:-.01em; }
-  ul { margin:0; padding-left:20px; color:#333b47; }
-  li { margin:4px 0; }
-  .foot { margin-top:34px; padding-top:14px; border-top:1px solid #e3e6ea; color:#6b7280; font-size:.78rem; }
-  @media (max-width:640px) { .wrap { padding:18px 14px 44px; } }
 
-
-  body { background:#f3f2f1; }
-  .sitebar { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; font-weight:700; font-size:1rem; }
-  .sitebar-r { font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; opacity:.8; }
-  .cred-head { display:flex; gap:18px; align-items:flex-start; padding:18px 0 16px; }
-  .ms-mark { flex:0 0 60px; width:60px; height:60px; border-radius:10px; background:#0f6cbd; display:grid; place-items:center; }
-  .ms-grid { display:grid; grid-template-columns:10px 10px; grid-template-rows:10px 10px; gap:3px; }
-  .ms-grid i { background:#fff; display:block; border-radius:1px; }
-  .type { display:inline-block; color:#0f6cbd; font-weight:750; text-transform:uppercase; letter-spacing:.08em; font-size:.7rem; }
-  .cred-head h1 { font-size:clamp(1.45rem,3.6vw,1.9rem); margin:6px 0 6px; }
-  .issued { color:#5f6b7a; margin:0; font-size:.9rem; }
-  .issued b { color:#1b1f24; }
-  .cred-card { background:#fff; border:1px solid #e1dfdd; border-radius:10px; padding:24px; box-shadow:0 12px 30px -28px rgba(0,0,0,.4); }
-  .passed { margin:0 0 16px; font-size:.95rem; color:#333b47; }
-  .id-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:6px; }
-  .id-cell { border:1px solid #e6e4e2; border-radius:8px; padding:9px 12px; background:#fafaf9; }
-  .lbl { display:block; font-size:.66rem; text-transform:uppercase; letter-spacing:.08em; color:#6a737d; font-weight:700; }
-  .id-cell b { font-size:.86rem; word-break:break-all; }
-  .active { color:#107c10; }
-  .lang { color:#5f6b7a; font-size:.82rem; margin:14px 0 0; }
-
+  body { margin:0; background:#fff; color:#171717; font-family:"Segoe UI","Segoe UI Variable Text",-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:15px; line-height:1.4; }
+  .ms-nav { display:flex; align-items:center; gap:24px; padding:0 24px; height:52px; border-bottom:1px solid #e6e6e6; background:#fff; }
+  .ms-brand { display:flex; align-items:center; gap:10px; }
+  .ms-squares { display:grid; grid-template-columns:8px 8px; grid-template-rows:8px 8px; gap:2px; }
+  .ms-squares i { display:block; }
+  .ms-squares i:nth-child(1) { background:#f25022; }
+  .ms-squares i:nth-child(2) { background:#7fba00; }
+  .ms-squares i:nth-child(3) { background:#00a4ef; }
+  .ms-squares i:nth-child(4) { background:#ffb900; }
+  .ms-learn { font-size:17px; font-weight:600; color:#171717; padding-left:10px; border-left:1px solid #d2d2d2; }
+  .ms-links { display:flex; gap:22px; font-size:14px; color:#171717; }
+  .ms-links span { display:inline-flex; gap:4px; align-items:center; white-space:nowrap; }
+  .ms-right { margin-left:auto; display:flex; align-items:center; gap:18px; }
+  .signin { color:#0067b8; font-size:14px; font-weight:600; }
+  .ms-main { max-width:1180px; margin:0 auto; padding:26px 24px 44px; }
+  .ms-main h1 { font-size:30px; font-weight:600; margin:0 0 14px; letter-spacing:-.01em; }
+  .issued { font-size:15.5px; margin:0 0 12px; }
+  .recipient { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .ms-avatar { width:40px; height:40px; border-radius:50%; background:#7b2fa0; color:#fff; display:grid; place-items:center; font-weight:600; font-size:14px; }
+  .recipient a { color:#0067b8; font-weight:600; font-size:15.5px; text-decoration:none; }
+  .ms-hr { border:0; border-top:1px solid #e6e6e6; margin:0 0 26px; }
+  .ms-cols { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:34px; align-items:start; }
+  .cert-wrap { background:#1b3a6b; border-radius:6px; padding:36px; background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,rgba(255,255,255,.045) 0 1px,transparent 1px 26px); }
+  .cert-inner { background:#fff; border-radius:4px; padding:20px 26px 22px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.16); }
+  .ms-logo-row { display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:10px; }
+  .ms-logo-row .ms-squares { grid-template-columns:7px 7px; grid-template-rows:7px 7px; gap:1.6px; }
+  .ms-word { color:#737373; font-size:16px; font-weight:600; letter-spacing:-.01em; }
+  .c-name { font-size:21px; font-weight:700; margin:0; }
+  .c-sub { font-size:12px; color:#505050; margin:5px 0 2px; }
+  .c-title { font-size:15.5px; font-weight:700; margin:0; }
+  .c-bottom { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; margin-top:18px; text-align:left; }
+  .c-details { font-size:10.5px; color:#505050; line-height:1.5; }
+  .c-details p { margin:0; }
+  .pill-verify { display:inline-block; margin-top:6px; border:1px solid #0067b8; color:#0067b8; border-radius:999px; padding:1px 8px; font-size:9.5px; font-weight:600; }
+  .c-badge img { width:92px; display:block; }
+  .c-sign { text-align:right; }
+  .c-sign img { width:112px; height:auto; display:block; margin:0 auto; }
+  
+  .ms-side { font-size:14.5px; }
+  .side-badge { width:104px; display:block; margin:0 auto 12px; }
+  .status-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+  .status-row b { font-size:14.5px; }
+  .pill-green { background:#107c10; color:#fff; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:600; }
+  .pill-blue { border:1px solid #0067b8; color:#0067b8; border-radius:999px; padding:2px 10px; font-size:11.5px; font-weight:600; }
+  .kv { padding:13px 0; border-top:1px solid #e6e6e6; font-size:14px; }
+  .view-link { color:#0067b8; font-weight:600; margin:14px 0 0; }
+  .skills-h { font-size:20px; font-weight:600; margin:36px 0 10px; }
+  .skill-line { font-size:15px; margin:4px 0; }
+  .ms-foot { background:#f2f2f2; border-top:1px solid #e6e6e6; padding:18px 24px 26px; font-size:12.5px; color:#171717; }
+  .ms-foot .row { display:flex; flex-wrap:wrap; gap:8px 22px; margin-bottom:10px; }
+  .ms-foot .disc { color:#5f6b7a; font-size:11.5px; margin:12px 0 0; }
+  @media (max-width:860px) {
+    .ms-links { display:none; }
+    .ms-cols { grid-template-columns:1fr; }
+    .cert-wrap { padding:16px; }
+    .c-bottom { grid-template-columns:1fr; justify-items:center; text-align:center; }
+    .c-details { text-align:center; }
+    .c-sign { text-align:center; }
+  }
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../index.html">&#8592; Alex Alli · All credentials</a><span class="tag">Credential record</span></div>
-<div class="sitebar" style="background:#0f6cbd;color:#ffffff">Microsoft Learn<span class="sitebar-r">Credentials</span></div>
-<div class="wrap">
-
-<div class="cred-head">
-  <div class="ms-mark"><span class="ms-grid"><i></i><i></i><i></i><i></i></span></div>
-  <div>
-    <span class="type">Microsoft Certified</span>
-    <h1>Microsoft Certified: Azure Fundamentals</h1>
-    <p class="issued">Issued by Microsoft on Apr 30, 2026 to: <b>Alex Alli</b></p>
+<div class="topbar"><a href="../index.html">&#8592; Alex Alli · All credentials</a><span>Credential record</span></div>
+<header class="ms-nav">
+  <div class="ms-brand"><span class="ms-squares"><i></i><i></i><i></i><i></i></span><span class="ms-learn">Learn</span></div>
+  <nav class="ms-links"><span>Documentation <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span><span>Training &amp; Labs <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span><span>Q&amp;A <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span><span>Topics <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></nav>
+  <div class="ms-right"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><span class="signin">Sign in</span></div>
+</header>
+<main class="ms-main">
+  <h1>Microsoft Certified: Azure Fundamentals</h1>
+  <p class="issued">Issued by Microsoft on April 30, 2026 to:</p>
+  <div class="recipient"><span class="ms-avatar">AA</span><a href="../index.html">Alex Alli</a></div>
+  <hr class="ms-hr">
+  <div class="ms-cols">
+    <section class="cert-wrap" aria-label="Microsoft certification certificate for Alex Alli">
+      <div class="cert-inner">
+        <div class="ms-logo-row"><span class="ms-squares"><i></i><i></i><i></i><i></i></span><span class="ms-word">Microsoft</span></div>
+        <p class="c-name">Alex Alli</p>
+        <p class="c-sub">has successfully passed all requirements for</p>
+        <p class="c-title">Microsoft Certified: Azure Fundamentals</p>
+        <div class="c-bottom">
+          <div class="c-details">
+            <p>Credential ID: FFD9841D04767793</p>
+            <p>Certification number: AA7AC6-101SA8</p>
+            <p>Earned on: April 30, 2026</p>
+            <span class="pill-verify">&#10003; Online Verifiable</span>
+          </div>
+          <div class="c-badge"><img src="../assets/ms-badge-fundamentals.svg" alt="Microsoft Certified badge"></div>
+          <div class="c-sign">
+            <img src="../assets/ms-signature.png" alt="Satya Narayana Nadella signature">
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside class="ms-side">
+      <img class="side-badge" src="../assets/ms-badge-fundamentals.svg" alt="Microsoft Certified badge">
+      <div class="status-row"><b>Status</b><span class="pill-green">Active</span><span class="pill-blue">&#10003; Online Verifiable</span></div>
+      <div class="kv">Credential ID: FFD9841D04767793</div>
+      <div class="kv">Certification number: AA7AC6-101SA8</div>
+      <div class="kv">Earned on: April 30, 2026</div>
+      <p class="view-link">View certification page</p>
+    </aside>
   </div>
-</div>
-<div class="cred-card">
-  <p class="passed">Alex Alli has successfully passed all requirements for <b>Microsoft Certified: Azure Fundamentals</b>.</p>
-  <div class="id-grid">
-    <div class="id-cell"><span class="lbl">Credential ID</span><b>FFD9841D04767793</b></div>
-    <div class="id-cell"><span class="lbl">Certification number</span><b>AA7AC6-101SA8</b></div>
-    <div class="id-cell"><span class="lbl">Earned on</span><b>Apr 30, 2026</b></div>
-    <div class="id-cell"><span class="lbl">Status</span><b class="active">Active</b></div>
-  </div>
-  <h2>Skills measured</h2>
-  <ul><li>Describe cloud concepts</li><li>Describe Azure architecture and services</li><li>Describe Azure management and governance</li></ul>
-  <p class="lang">Language: English (United States)</p>
-</div>
-
-<p class="foot">Duplicated credential record for Alex Alli — mirrored from the issuing organization’s public credential record. All credential names and marks belong to their respective owners.</p>
-</div>
+  <h2 class="skills-h">Skills measured:</h2>
+  <p class="skill-line">Describe cloud concepts</p><p class="skill-line">Describe Azure architecture and services</p><p class="skill-line">Describe Azure management and governance</p>
+</main>
+<footer class="ms-foot">
+  <div class="row"><span>&#127760; English (United States)</span><span>Your Privacy Choices</span><span>&#9728; Theme &#9662;</span></div>
+  <div class="row"><span>AI Disclaimer</span><span>Previous Versions</span><span>Blog &#8599;</span><span>Contribute</span><span>Privacy &#8599;</span><span>Consumer Health Privacy &#8599;</span><span>Terms of Use</span><span>Trademarks &#8599;</span><span>© Microsoft 2026</span></div>
+  <p class="disc">Duplicated credential record for Alex Alli — mirrored from the issuing organization’s public credential record. All credential names and marks belong to their respective owners.</p>
+</footer>
 </body>
 </html>

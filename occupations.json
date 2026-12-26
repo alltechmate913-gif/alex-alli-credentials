@@ -1,0 +1,70 @@
+{
+ "CompTIA Security+ ce Certification": [
+  {
+   "role": "Cyber Security Consultants",
+   "desc": "Ensure online systems and networks are sufficiently protected from threats. Assist with strategic planning, assessment, and operational execution of all cybersecurity strategies, policies, and procedures. Establish and maintain a comprehensive information security program to ensure that all information assets are adequately protected against current and future internal and external threats."
+  },
+  {
+   "role": "Information Security Analysts",
+   "desc": "Plan, implement, upgrade, or monitor security measures for the protection of computer networks and information. Assess system vulnerabilities for security risks and propose and implement risk mitigation strategies. May ensure appropriate security controls are in place to safeguard digital files and vital electronic infrastructure. May respond to computer security breaches and viruses."
+  },
+  {
+   "role": "Security Management Specialists",
+   "desc": "Conduct security assessments for organizations and design security systems and processes. May specialize in areas such as physical security or the safety of employees and facilities."
+  },
+  {
+   "role": "Penetration Testers",
+   "desc": "Evaluate network system security by conducting simulated internal and external cyberattacks using adversary tools and techniques. Attempt to breach and exploit critical systems and gain access to sensitive information to assess system security."
+  }
+ ],
+ "CCNA": [],
+ "CompTIA IT Operations Specialist \u2013 CIOS Stackable Certification": [
+  {
+   "role": "Systems Administrators",
+   "desc": "Install, configure, and maintain an organization's local area network (LAN), wide area network (WAN), data communications network, operating systems, and physical and virtual servers. Perform system monitoring and verify the integrity and availability of hardware, network, and server resources and systems. Review system and application logs and verify completion of scheduled jobs, including system backups. Analyze network and server resource consumption and control user access. Install and upgrade software and maintain software licenses. May assist in network modeling, analysis, planning, and coordination between network and data communications hardware and software."
+  },
+  {
+   "role": "IT Infrastructure Services Analysts",
+   "desc": "Develop, test, operate, monitor, manage, and/or support IT services using a collection of hardware, software, networks, data centers, facilities, and related equipment."
+  },
+  {
+   "role": "Technical Support Specialists",
+   "desc": "Address difficult customer issues that require detailed technical knowledge regarding the operation and features of the company's products. May act as a conduit between front-line support staff and technical engineers who are responsible for fixing product faults."
+  }
+ ],
+ "CompTIA Network+ ce Certification": [
+  {
+   "role": "Network Technicians",
+   "desc": "Analyze, test, troubleshoot, and evaluate existing network systems, such as local area networks (LANs), wide area networks (WANs), cloud networks, servers, and other data communications networks. Perform network maintenance to ensure networks operate correctly with minimal interruption."
+  }
+ ],
+ "Linux Essentials Certificate": [],
+ "AWS Certified Solutions Architect \u2013 Associate": [
+  {
+   "role": "Solution Architects",
+   "desc": "Responsible for coordinating and designing the essential core building blocks that make up a technical solution."
+  },
+  {
+   "role": "Enterprise Architects",
+   "desc": "Work closely with stakeholders to develop an organization's strategy, processes, and IT assets. Ensure that the business and its information and communications technology (ICT) are aligned, and link the business's mission, strategy, and processes with its ICT strategy."
+  },
+  {
+   "role": "Enterprise Architecture Consultants",
+   "desc": "Serve as advisors to senior business management on technology, software, and information integration strategies. Assist in defining, implementing, and executing the processes for the definition, maintenance, and management of the enterprise architecture."
+  },
+  {
+   "role": "Enterprise Architecture Consulting Managers",
+   "desc": "Direct, develop, and deliver a strategic technological vision and direction. Lead and manage the Software Development and IT teams to deliver software, infrastructure, and architecture that meet the needs of clients. Work with managers to ensure delivery against agreed priorities. Implement processes to monitor, manage, and provide progress on all software development activities."
+  },
+  {
+   "role": "Cloud Engineers",
+   "desc": "Assist in the migration of data and services from physical IT infrastructure to virtual environments. Conduct tests and troubleshooting activities to ensure a smooth transition and continued customer satisfaction thereafter."
+  }
+ ],
+ "AWS Certified Cloud Practitioner": [
+  {
+   "role": "Cloud Engineers",
+   "desc": "Assist in the migration of data and services from physical IT infrastructure to virtual environments. Conduct tests and troubleshooting activities to ensure a smooth transition and continued customer satisfaction thereafter."
+  }
+ ]
+}

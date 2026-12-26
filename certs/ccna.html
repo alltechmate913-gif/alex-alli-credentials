@@ -3,73 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CCNA — Alex Alli</title>
+<title>CCNA - Credly</title>
 <meta name="robots" content="noindex">
 <style>
-
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { margin:0; color:#1b1f24; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; line-height:1.5; }
   a { color:inherit; }
-  .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 20px; font-size:.8rem; border-bottom:1px solid #e3e6ea; background:#fff; }
-  .topbar a { text-decoration:none; font-weight:650; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 20px; background:#f7f7f8; border-bottom:1px solid #ececec; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; font-size:12px; color:#666; }
+  .topbar a { color:#333; text-decoration:none; font-weight:600; }
   .topbar a:hover { text-decoration:underline; }
-  .topbar .tag { color:#6b7280; }
-  .wrap { max-width:860px; margin:0 auto; padding:26px 18px 60px; }
-  h1 { letter-spacing:-.02em; }
-  .chips { display:flex; flex-wrap:wrap; gap:7px; }
-  .chip { background:#f1f2f5; border:1px solid #e3e5e9; border-radius:999px; padding:4px 10px; font-size:.78rem; color:#333b47; }
-  h2 { font-size:1.02rem; margin:26px 0 8px; letter-spacing:-.01em; }
-  ul { margin:0; padding-left:20px; color:#333b47; }
-  li { margin:4px 0; }
-  .foot { margin-top:34px; padding-top:14px; border-top:1px solid #e3e6ea; color:#6b7280; font-size:.78rem; }
-  @media (max-width:640px) { .wrap { padding:18px 14px 44px; } }
 
-
-  body { background:#f4f5f7; }
-  .sitebar { display:flex; align-items:center; justify-content:space-between; padding:13px 20px; font-weight:800; font-size:1.12rem; letter-spacing:-.02em; }
-  .sitebar-r { font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; opacity:.75; }
-  .issued { color:#5b6472; font-size:.92rem; margin:0 0 14px; }
-  .issued b { color:#1b1f24; }
-  .badge-card { background:#fff; border:1px solid #e4e6ea; border-radius:16px; padding:26px; display:flex; gap:26px; align-items:flex-start; box-shadow:0 12px 30px -26px rgba(0,0,0,.35); }
-  .badge-art { flex:0 0 200px; width:200px; height:200px; border-radius:14px; background:#fff; border:1px solid #e9eaee; display:grid; place-items:center; overflow:hidden; }
+  body { margin:0; background:#fff; color:#2e2e2e; font-family:"Open Sans","Segoe UI",Arial,sans-serif; font-size:15px; line-height:1.5; }
+  .c-nav { display:flex; align-items:center; gap:22px; padding:18px 40px; border-bottom:1px solid #e8e8e8; background:#fff; }
+  .c-logo img { height:38px; display:block; }
+  .c-search { flex:1; max-width:520px; display:flex; align-items:center; gap:10px; border:1px solid #c9c9c9; border-radius:6px; padding:10px 12px; color:#777; font-size:13px; }
+  .c-nav-right { margin-left:auto; display:flex; gap:10px; align-items:center; }
+  .btn-outline { border:1px solid #005850; color:#005850; border-radius:8px; padding:9px 16px; font-size:13.5px; font-weight:600; background:#fff; white-space:nowrap; }
+  .btn-solid { border:1px solid #005850; background:#005850; color:#fff; border-radius:8px; padding:9px 16px; font-size:13.5px; font-weight:600; white-space:nowrap; }
+  .earner-strip { border-bottom:1px solid #e8e8e8; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .earner-left { display:flex; align-items:center; gap:12px; }
+  .avatar { width:52px; height:52px; border-radius:50%; background:#dbe4ef; color:#33465c; display:grid; place-items:center; font-weight:700; font-size:15px; }
+  .issued-line { font-size:13.5px; color:#444; }
+  .issued-line a { color:#005850; font-weight:600; text-decoration:underline; }
+  .date-line { font-size:13px; color:#666; }
+  .earner-actions { display:flex; align-items:center; gap:18px; }
+  .verify-link { color:#005850; font-weight:700; font-size:13.5px; display:inline-flex; gap:6px; align-items:center; }
+  .celebrate { border:1px solid #005850; color:#005850; border-radius:8px; padding:8px 14px; font-size:13px; font-weight:600; display:inline-flex; gap:6px; align-items:center; }
+  .container { max-width:1180px; margin:0 auto; padding:44px 34px 60px; }
+  .hero { display:grid; grid-template-columns:340px minmax(0,1fr); gap:40px; align-items:flex-start; }
+  .badge-art { width:340px; height:340px; }
   .badge-art img { width:100%; height:100%; object-fit:contain; display:block; }
-  .badge-info h1 { font-size:1.45rem; line-height:1.22; margin:2px 0 6px; }
-  .issuer { margin:0 0 14px; color:#5b6472; font-size:.9rem; }
-  .meta { display:flex; gap:28px; margin:0 0 14px; }
-  .lbl { display:block; font-size:.68rem; text-transform:uppercase; letter-spacing:.09em; color:#6b7280; font-weight:700; }
-  .meta b { font-size:.9rem; font-weight:600; }
-  .desc { color:#333b47; font-size:.9rem; margin:0; }
-  .muted { color:#333b47; font-size:.9rem; margin:0; }
-  @media (max-width:640px) { .badge-card { flex-direction:column; gap:18px; padding:20px; } .badge-art { flex-basis:150px; width:150px; height:150px; } }
-
+  h1 { font-family:Georgia,"Times New Roman",serif; font-size:32px; font-weight:700; color:#2e2e2e; line-height:1.2; margin:0 0 8px; letter-spacing:-.01em; }
+  .issuer { font-size:13.5px; color:#5c5c5c; margin:0 0 16px; }
+  .issuer a { color:#005850; text-decoration:underline; }
+  .desc { color:#4a4a4a; font-size:14.5px; line-height:1.62; margin:0 0 10px; }
+  .learn { color:#005850; font-size:14px; text-decoration:underline; }
+  h3 { font-size:15.5px; font-weight:700; margin:26px 0 8px; color:#2e2e2e; }
+  ul.criteria { margin:0; padding-left:20px; color:#4a4a4a; font-size:14.5px; }
+  ul.criteria li { margin:5px 0; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border:1px solid #b9cfc9; border-radius:4px; padding:6px 12px; font-size:12.5px; color:#2e2e2e; background:#fff; }
+  .std span { color:#005850; text-decoration:underline; font-size:14px; }
+  .evidence .k { font-weight:700; font-size:13px; margin:8px 0 2px; }
+  .evidence .v { font-size:13.5px; color:#4a4a4a; }
+  .section-title { text-align:center; font-family:Georgia,serif; font-size:23px; font-weight:700; color:#2e2e2e; margin:56px 0 0; }
+  .section-title::after { content:""; display:block; width:56px; height:2px; background:#2e2e2e; margin:10px auto 0; }
+  .occ-card { border:1px solid #e2e2e2; border-radius:6px; padding:22px 24px; display:flex; gap:24px; justify-content:space-between; align-items:center; margin-top:16px; }
+  .occ-card h4 { margin:0 0 6px; font-size:16px; font-family:Georgia,serif; }
+  .occ-card p { margin:0; font-size:13.5px; color:#555; line-height:1.55; }
+  .related { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:18px; }
+  .rel-card { display:flex; gap:12px; align-items:center; text-decoration:none; padding:10px 12px; border-right:1px solid #eee; }
+  .rel-card:last-child { border-right:0; }
+  .rel-card img { width:52px; height:52px; object-fit:contain; }
+  .rel-card span { font-size:12.5px; font-weight:600; line-height:1.3; }
+  .rel-card:hover span { text-decoration:underline; }
+  .site-foot { border-top:1px solid #e8e8e8; padding:22px 24px 30px; text-align:center; font-size:12px; color:#8a8a8a; }
+  .site-foot .links { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; margin-bottom:12px; }
+  @media (max-width:820px) {
+    .c-nav { padding:14px 16px; flex-wrap:wrap; gap:10px; }
+    .c-search { display:none; }
+    .earner-strip { flex-wrap:wrap; padding:12px 16px; }
+    .container { padding:26px 16px 44px; }
+    .hero { grid-template-columns:1fr; gap:18px; }
+    .badge-art { width:220px; height:220px; margin:0 auto; }
+    .occ-card { flex-direction:column; align-items:flex-start; }
+    .related { grid-template-columns:1fr; }
+    .rel-card { border-right:0; border-bottom:1px solid #eee; }
+  }
 </style>
 </head>
 <body>
-<div class="topbar"><a href="../index.html">&#8592; Alex Alli · All credentials</a><span class="tag">Credential record</span></div>
-<div class="sitebar" style="background:#2f2a6b;color:#ffffff">Credly<span class="sitebar-r">Badge record</span></div>
-<div class="wrap">
-
-<p class="issued">This badge was issued to <b>Alex Alli</b></p>
-<div class="badge-card">
-  <div class="badge-art"><img src="../assets/sq-ccna.png" alt="CCNA badge"></div>
-  <div class="badge-info">
-    <h1>CCNA</h1>
-    <p class="issuer">Issued by Cisco</p>
-    <div class="meta">
-      <div><span class="lbl">Date issued</span><b>Nov 24, 2024</b></div>
-      <div><span class="lbl">Expires</span><b>Nov 24, 2027</b></div>
+<div class="topbar"><a href="../index.html">&#8592; Alex Alli · All credentials</a><span>Credential record</span></div>
+<header class="c-nav">
+  <a class="c-logo" href="../index.html"><img src="../assets/credly-logo.svg" alt="Credly"></a>
+  <div class="c-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><span>Search by badge name, organization, skill, occupation or learning pathway</span></div>
+  <div class="c-nav-right"><span class="btn-outline">Create Account</span><span class="btn-solid">Sign In</span></div>
+</header>
+<div class="earner-strip">
+  <div class="earner-left">
+    <div class="avatar">AA</div>
+    <div>
+      <div class="issued-line">This badge was issued to <a href="../index.html">Alex Alli</a></div>
+      <div class="date-line">Date issued: November 24, 2024 &nbsp;|&nbsp; Expires: November 24, 2027</div>
     </div>
-    <p class="desc">Earners of Cisco CCNA - Implementing and Administering Cisco Solutions (CCNA) have demonstrated knowledge and skills related to network fundamentals, network access, IP connectivity, IP services, security fundamentals, and automation and programmability.</p>
+  </div>
+  <div class="earner-actions">
+    <span class="verify-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005850" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/></svg>Verify</span>
+    <span class="celebrate"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#005850" stroke-width="1.8"><path d="M4 20l4.5-11 6.5 6.5L4 20z"/><path d="M14 6l1-2M18 9l2-1M15.5 10.5L17 12"/></svg>Celebrate</span>
   </div>
 </div>
-<h2>Certification Criteria</h2>
-<ul><li>Pass the 120-minute proctored Cisco Certified Network Associate exam (CCNA 200-301) which maps to the CCNA certification.</li></ul>
-<h2>Skills</h2>
-<div class="chips"><span class="chip">Access Connectivity</span><span class="chip">Architectures and Services</span><span class="chip">Assurance and Automation</span><span class="chip">Automation</span><span class="chip">Connectivity</span><span class="chip">Core Routing</span><span class="chip">High Availability and Fast Convergence</span><span class="chip">IP</span><span class="chip">IP services</span><span class="chip">Network Access</span><span class="chip">Network Fundamentals</span><span class="chip">Programmability</span><span class="chip">Security</span><span class="chip">Security Fundamentals</span></div>
-<h2>Standards</h2><p class="muted">Institute for Credentialing Excellence · ANSI National Accreditation Board (ISO/IEC 17024)</p>
-
-<p class="foot">Duplicated credential record for Alex Alli — mirrored from the issuing organization’s public credential record. All credential names and marks belong to their respective owners.</p>
-</div>
+<main class="container">
+  <section class="hero">
+    <div class="badge-art"><img src="../assets/sq-ccna.png" alt="CCNA badge"></div>
+    <div class="hero-copy">
+      <h1>CCNA</h1>
+      <p class="issuer">Issued by <a href="../index.html">Cisco</a></p>
+      <p class="desc">Earners of Cisco CCNA - Implementing and Administering Cisco Solutions (CCNA) have demonstrated knowledge and skills related to network fundamentals, network access, IP connectivity, IP services, security fundamentals, and automation and programmability.</p>
+      <span class="learn">Learn more</span>
+      <h3>Certification Criteria</h3>
+      <ul class="criteria"><li>Pass the 120-minute proctored Cisco Certified Network Associate exam (CCNA 200-301) which maps to the CCNA certification.</li></ul>
+      <h3>Skills</h3>
+      <div class="chips"><span class="chip">Access Connectivity</span><span class="chip">Architectures and Services</span><span class="chip">Assurance and Automation</span><span class="chip">Automation</span><span class="chip">Connectivity</span><span class="chip">Core Routing</span><span class="chip">High Availability and Fast Convergence</span><span class="chip">IP</span><span class="chip">IP services</span><span class="chip">Network Access</span><span class="chip">Network Fundamentals</span><span class="chip">Programmability</span><span class="chip">Security</span><span class="chip">Security Fundamentals</span></div>
+      <h3>Standards</h3><div class="std"><span>Institute for Credentialing Excellence · ANSI National Accreditation Board (ISO/IEC 17024)</span></div>
+      
+    </div>
+  </section>
+  
+  <section><h2 class="section-title">Related</h2><div class="related"><a class="rel-card" href="comptia-security-plus.html"><img src="../assets/sq-comptia-security-plus.png" alt=""><span>CompTIA Security+ ce Certification</span></a><a class="rel-card" href="comptia-cios.html"><img src="../assets/sq-cios.png" alt=""><span>CompTIA IT Operations Specialist – CIOS Stackable Certification</span></a><a class="rel-card" href="comptia-network-plus.html"><img src="../assets/sq-comptia-network-plus.png" alt=""><span>CompTIA Network+ ce Certification</span></a></div></section>
+</main>
+<footer class="site-foot">
+  <div class="links"><span>Credly</span><span>About Credly</span><span>Terms</span><span>Privacy</span><span>Support</span></div>
+  <div>Duplicated credential record for Alex Alli — mirrored from the issuing organization’s public credential record. All credential names and marks belong to their respective owners.</div>
+</footer>
 </body>
 </html>
